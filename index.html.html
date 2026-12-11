@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#090b10">
+<title>NOVA · Media</title>
+<link rel="stylesheet" href="https://vuma.mx/latest/style.css">
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#131925;--line:#283244;--muted:#9ba8ba;--accent:#8b5cf6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#f5f7fb;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;background:var(--accent);color:white;font-weight:750;padding:12px 16px}
+button.ghost{background:#202a3a;border:1px solid #354157}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#0d121b;position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em}.mark{width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#c4b5fd,#6d28d9);display:grid;place-items:center}
+main{width:min(1050px,100%);margin:auto;padding:28px 20px 60px}
+.hero{padding:24px 0 18px}.eyebrow{color:#b9a5ff;text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:850}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.04;letter-spacing:-.05em;margin:10px 0 13px}p{color:var(--muted);max-width:680px;margin:0}
+.urlbox{display:flex;gap:9px;margin-top:22px;padding:8px;background:#131925;border:1px solid #303b4e;border-radius:15px}
+.urlbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:8px;font-size:15px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:32px 0 13px}.sectionhead h2{margin:0;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#171e2b,#10151f);padding:17px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .symbol{font-size:25px}.tile h3{margin:9px 0 3px;font-size:17px}.tile p{font-size:12px;line-height:1.45}
+.tile button{align-self:flex-start;margin-top:13px;padding:9px 12px;font-size:13px}
+.notice{margin-top:19px;padding:14px 15px;border:1px solid #3a315b;background:#171426;color:#c7bddf;border-radius:13px;font-size:12px}
+#catalogView{display:none;position:fixed;inset:0;background:#090b10;z-index:10;overflow:auto}
+.catalogTop{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#111722;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+#vuma{min-height:calc(100vh - 58px)}
+#message{font-size:12px;color:#c6b7ff;min-height:18px;margin:8px 2px}
+footer{text-align:center;border-top:1px solid var(--line);padding:18px;color:#778397;font-size:12px}
+@media(max-width:680px){header{padding:0 14px}main{padding:20px 14px 45px}.grid{grid-template-columns:1fr 1fr}.urlbox{gap:4px}.urlbox button{padding:10px 12px}}
+@media(max-width:410px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">N</div>NOVA</div><span style="font-size:11px;color:#9ba8ba;letter-spacing:.12em">MEDIA CENTER</span></header>
+<main id="home">
+ <section class="hero">
+  <div class="eyebrow">Dein persönlicher Medienbrowser</div>
+  <h1>Dein Entertainment.<br>Ein Zuhause.</h1>
+  <p>Öffne Medienseiten direkt oder starte eine eigene Katalogoberfläche mit kompatiblen mHub-Addons.</p>
+  <div class="urlbox">
+   <input id="address" type="url" value="https://oha.to" aria-label="Webadresse" placeholder="Webadresse eingeben">
+   <button id="go">Öffnen ↗</button>
+  </div>
+  <div id="message" role="status"></div>
+ </section>
+ <div class="sectionhead"><h2>Deine Bereiche</h2></div>
+ <section class="grid">
+  <article class="tile"><div><div class="symbol">▶</div><h3>OHA.to</h3><p>OHA direkt im mHub-kompatiblen Browser öffnen.</p></div><button data-url="https://oha.to">Jetzt öffnen</button></article>
+  <article class="tile"><div><div class="symbol">▣</div><h3>Filme & Serien</h3><p>Eigene Katalogoberfläche mit mHub-Addons.</p></div><button id="openCatalog">Katalog starten</button></article>
+  <article class="tile"><div><div class="symbol">⌕</div><h3>Im Web suchen</h3><p>Eine beliebige Webseite oder Medienquelle aufrufen.</p></div><button id="focusAddress" class="ghost">Adresse eingeben</button></article>
+ </section>
+ <div class="sectionhead"><h2>Weitere Schnellzugriffe</h2></div>
+ <section class="grid">
+  <article class="tile"><div><div class="symbol">🌐</div><h3>mHub</h3><p>Offene Plattform und Addon-Verzeichnis.</p></div><button class="ghost" data-url="https://www.mhub.mx/de/">mHub besuchen</button></article>
+  <article class="tile"><div><div class="symbol">🎬</div><h3>Vuma</h3><p>Offizielle mHub-Medienoberfläche.</p></div><button class="ghost" data-url="https://vuma.mx/">Vuma öffnen</button></article>
+  <article class="tile"><div><div class="symbol">⚙</div><h3>Quellen</h3><p>Kompatible Addon-Manifest-Adressen verwalten.</p></div><button class="ghost" id="manage">Addons einstellen</button></article>
+ </section>
+ <div class="notice"><b>Hinweis:</b> Für die mHub-Sonderfunktionen muss NOVA in einem mHub-kompatiblen Browser wie VYPN geöffnet werden. In Safari oder Chrome funktioniert die URL-Leiste als normaler Webseitenaufruf. OHA.to wird als Webseite geöffnet und nicht fälschlich als mHub-Addon behandelt. Nutze nur Quellen und Streams, zu deren Nutzung du berechtigt bist.</div>
+</main>
+<footer>NOVA ist ein unabhängiges Projekt, nicht verbunden mit VYPN, mHub oder OHA.to.</footer>
+<section id="catalogView">
+ <div class="catalogTop"><b>NOVA · FILME & SERIEN</b><button class="ghost" id="closeCatalog">← Zurück</button></div>
+ <div id="vuma"></div>
+</section>
+<script type="module">
+const $=id=>document.getElementById(id);
+const DEFAULT_ADDONS=["https://www.mhub.mx/public-domain"];
+let addons=(()=>{try{const x=JSON.parse(localStorage.getItem("nova.addons")||"null");return Array.isArray(x)&&x.length?x:DEFAULT_ADDONS}catch{return DEFAULT_ADDONS}})();
+function note(t){$("message").textContent=t}
+function normalize(raw){
+ let s=raw.trim();if(!s)return null;
+ if(!/^https?:\/\//i.test(s))s="https://"+s;
+ try{const u=new URL(s);if(!["http:","https:"].includes(u.protocol))return null;return u.href}catch{return null}
+}
+function openAddress(raw){
+ const url=normalize(raw);if(!url){note("Bitte gib eine gültige Webadresse ein.");return}
+ // Navigate in the current mHub/VYPN browser tab. In a regular browser this is a normal navigation.
+ window.location.assign(url);
+}
+$("go").addEventListener("click",()=>openAddress($("address").value));
+$("address").addEventListener("keydown",e=>{if(e.key==="Enter")openAddress($("address").value)});
+document.querySelectorAll("[data-url]").forEach(b=>b.addEventListener("click",()=>openAddress(b.dataset.url)));
+$("focusAddress").onclick=()=>{$("address").focus();$("address").select()};
+$("manage").onclick=()=>{
+ const current=addons.join("\n");
+ const entered=prompt("mHub-Addon-Manifest-URLs, eine pro Zeile:",current);
+ if(entered===null)return;
+ const list=entered.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const valid=list.map(normalize);
+ if(valid.some(x=>!x)){note("Mindestens eine Adresse ist ungültig.");return}
+ addons=valid;localStorage.setItem("nova.addons",JSON.stringify(addons));note("Addon-Adressen gespeichert.");
+};
+let mounted=false;
+$("openCatalog").onclick=async()=>{
+ $("catalogView").style.display="block";
+ if(mounted)return;
+ $("vuma").innerHTML="<p style='padding:20px;color:#aab4c4'>Katalog wird geladen …</p>";
+ try{
+  const {mount}=await import("https://vuma.mx/latest/app.js");
+  mount({addons,brand:{name:"NOVA",colors:{accent:"#8b5cf6"}}});
+  mounted=true;
+ }catch(e){
+  $("vuma").innerHTML="<p style='padding:20px;color:#fca5a5'>Vuma konnte nicht geladen werden. Prüfe deine Internetverbindung. "+String(e?.message||"")+"</p>";
+ }
+};
+$("closeCatalog").onclick=()=>{$("catalogView").style.display="none"};
+// mHub browser home-screen shortcut: when running in a supporting host, OHA is a normal page tile.
+if(window.mhub?.setLinks){
+ window.mhub.setLinks([
+  {id:"oha",name:"OHA.to",url:"https://oha.to"},
+  {id:"catalog",name:"NOVA Filme & Serien",url:location.href+"#catalog"}
+ ]);
+}
+if(location.hash==="#catalog")$("openCatalog").click();
+</script>
+</body>
+</html>
